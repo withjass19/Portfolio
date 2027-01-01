@@ -11,11 +11,12 @@ import {
   Code2,
   Globe,
   Loader2,
-  Mail,
   Send,
 } from "lucide-react";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
+import { CopyEmailPill } from "./CopyEmailPill";
+import { MaskedHeading } from "./MaskedHeading";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -89,7 +90,7 @@ export function ContactSection() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.7, ease: EASE }}
             className="flex flex-col justify-between lg:col-span-5"
           >
@@ -97,10 +98,11 @@ export function ContactSection() {
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
                 <span className="text-[#c8ff3d]">(04)</span>&nbsp;Get in Touch
               </p>
-              <h2 className="mt-3 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#f4f4f5] sm:text-5xl lg:text-6xl">
-                Let&apos;s build something meaningful
-                <span className="text-[#c8ff3d]">.</span>
-              </h2>
+              <MaskedHeading
+                lines={["Let's build", "something meaningful"]}
+                accentDot
+                className="mt-3 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#f4f4f5] sm:text-5xl lg:text-6xl"
+              />
               <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
                 {DEVELOPER_PROFILE.availabilityDetail} Drop a quick note about
                 a role, internship, or project idea — every message lands
@@ -139,17 +141,7 @@ export function ContactSection() {
                 <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#c8ff3d]" />
               </a>
 
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#111111] px-4 py-3.5">
-                <span className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-[#c8ff3d]" />
-                  <span className="font-mono text-xs text-zinc-300">
-                    {DEVELOPER_PROFILE.links.emailDisplay}
-                  </span>
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-                  Direct
-                </span>
-              </div>
+              <CopyEmailPill variant="card" />
             </div>
           </motion.div>
 

@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { ArrowUp } from "lucide-react";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScroll";
+import { CopyEmailPill } from "./CopyEmailPill";
 
 const noopSubscribe = () => () => {};
 const getYearSnapshot = () => new Date().getFullYear();
@@ -21,13 +22,16 @@ export function Footer() {
     <footer className="border-t border-white/10 bg-[#080808] px-5 py-12 sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8">
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
-              Portfolio · Edition {year}
-            </p>
-            <p className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-[#f4f4f5] sm:text-5xl">
-              Jaspreet Singh<span className="text-[#c8ff3d]">.</span>
-            </p>
+          <div className="flex flex-col gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+                Portfolio · Edition {year}
+              </p>
+              <p className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-[#f4f4f5] sm:text-5xl">
+                Jaspreet Singh<span className="text-[#c8ff3d]">.</span>
+              </p>
+            </div>
+            <CopyEmailPill variant="pill" />
           </div>
 
           <button

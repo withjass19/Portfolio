@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CustomCursor } from "@/components/CustomCursor";
+import { MotionProvider } from "@/components/MotionProvider";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -26,28 +27,39 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jaspreet Singh — Full Stack Web Developer (MERN Stack)",
+  title: "Jaspreet Singh — Full Stack MERN Developer",
   description:
-    "Editorial developer portfolio of Jaspreet Singh, a Full Stack Web Developer based in Chandigarh, India specializing in React, Next.js, Node.js, Express, MongoDB, and Socket.io.",
+    "Portfolio of Jaspreet Singh, a Full Stack MERN Developer based in Chandigarh, India. Building fast, real-time web apps with React, Next.js, Node.js, Express, MongoDB, and Socket.io in iterative Agile sprints.",
   keywords: [
     "Jaspreet Singh",
-    "Full Stack Developer",
-    "MERN Stack Developer",
-    "Chandigarh",
+    "Full Stack MERN Developer",
+    "Full Stack Web Developer Chandigarh",
+    "MERN Stack Developer India",
     "Next.js",
     "React.js",
     "Node.js",
+    "Express.js",
+    "MongoDB",
     "Socket.io",
+    "Supabase",
     "ReRead",
     "Choice Tailor",
   ],
   authors: [{ name: "Jaspreet Singh", url: "https://github.com/withjass19" }],
+  creator: "Jaspreet Singh",
   openGraph: {
-    title: "Jaspreet Singh — Full Stack Web Developer",
+    title: "Jaspreet Singh — Full Stack MERN Developer",
     description:
-      "Building full-stack web products iteratively with React, Next.js, Node.js, MongoDB, and real-time Socket.io.",
+      "Full Stack MERN Developer crafting production web apps like ReRead & Choice Tailor with React, Next.js, Node.js, MongoDB & Socket.io.",
     type: "website",
     locale: "en_IN",
+    siteName: "Jaspreet Singh — Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jaspreet Singh — Full Stack MERN Developer",
+    description:
+      "Building real-world full-stack applications with React, Next.js, Node.js, MongoDB, and Socket.io — Chandigarh / Remote.",
   },
 };
 
@@ -68,10 +80,12 @@ export default function RootLayout({
     >
       <body className="bg-[#0a0a0a] text-[#f4f4f5] antialiased" suppressHydrationWarning>
         <div aria-hidden="true" className="grain-overlay" />
-        <SmoothScroll>
-          <CustomCursor />
-          {children}
-        </SmoothScroll>
+        <MotionProvider>
+          <SmoothScroll>
+            <CustomCursor />
+            {children}
+          </SmoothScroll>
+        </MotionProvider>
       </body>
     </html>
   );

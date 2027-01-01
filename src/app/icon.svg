@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0a0a0a" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="url(#borderGrad)" stroke-width="2" />
+  <text
+    x="50%"
+    y="54%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    fill="#f4f4f5"
+    font-family="system-ui, -apple-system, 'Space Grotesk', sans-serif"
+    font-size="26"
+    font-weight="700"
+    letter-spacing="-1.5"
+  >
+    JS<tspan fill="#34d399">.</tspan>
+  </text>
+  <defs>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34d399" stop-opacity="0.85" />
+      <stop offset="0.55" stop-color="#e5c07b" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+</svg>

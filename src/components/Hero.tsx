@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScroll";
 import { HeroShowcase } from "./HeroShowcase";
+import { Magnetic } from "./Magnetic";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -54,7 +55,7 @@ export function Hero() {
 
       {/* Center 2-Column Editorial Hero Grid */}
       <div className="relative mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-12 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16 xl:gap-14">
-        {/* Left Column: Monumental Headline & CTAs */}
+        {/* Left Column: Monumental Headline & Magnetic CTAs */}
         <div className="lg:col-span-7">
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -105,23 +106,38 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.42, ease: EASE }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <button
-              type="button"
-              onClick={() => scrollTo("#work")}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#c8ff3d] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0a0a0a] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
-            >
-              Selected Work
-              <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </button>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => scrollTo("#work")}
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#c8ff3d] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0a0a0a] transition-shadow duration-200 hover:shadow-[0_10px_28px_rgba(200,255,61,0.28)]"
+              >
+                Explore Work
+                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </button>
+            </Magnetic>
 
-            <button
-              type="button"
-              onClick={() => scrollTo("#contact")}
-              className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 transition-colors hover:border-[#c8ff3d]/70 hover:text-[#c8ff3d]"
-            >
-              Start a Conversation
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </button>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => scrollTo("#contact")}
+                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 transition-colors hover:border-[#c8ff3d]/70 hover:text-[#c8ff3d]"
+              >
+                Let&apos;s Talk
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </button>
+            </Magnetic>
+
+            <Magnetic strength={0.2}>
+              <a
+                href="/resume.pdf"
+                download
+                className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+              >
+                <Download className="h-3.5 w-3.5 text-[#c8ff3d]" />
+                Download Resume
+              </a>
+            </Magnetic>
           </motion.div>
         </div>
 
