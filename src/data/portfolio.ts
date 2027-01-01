@@ -71,8 +71,8 @@ export const DEVELOPER_PROFILE = {
   links: {
     github: "https://github.com/withjass19",
     linkedin: "https://linkedin.com/in/jaspreet-s-2227a6226",
-    email: "mailto:YOUR_EMAIL_HERE",
-    emailDisplay: "[YOUR_EMAIL_HERE]",
+    email: "mailto:jaspreetmehra185@gmail.com",
+    emailDisplay: "jaspreetmehra185@gmail.com",
   },
 } as const;
 

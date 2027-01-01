@@ -8,11 +8,10 @@ import {
   AlertCircle,
   ArrowUpRight,
   CheckCircle2,
-  Code2,
-  Globe,
   Loader2,
   Send,
 } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
 import { CopyEmailPill } from "./CopyEmailPill";
@@ -118,9 +117,9 @@ export function ContactSection() {
                 className="group flex items-center justify-between rounded-lg border border-white/10 bg-[#111111] px-4 py-3.5 transition-colors hover:border-[#c8ff3d]/60"
               >
                 <span className="flex items-center gap-3">
-                  <Code2 className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-[#c8ff3d]" />
+                  <FaGithub className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-[#c8ff3d]" />
                   <span className="font-mono text-xs text-zinc-200">
-                    github.com/withjass19
+                    GitHub
                   </span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#c8ff3d]" />
@@ -133,9 +132,9 @@ export function ContactSection() {
                 className="group flex items-center justify-between rounded-lg border border-white/10 bg-[#111111] px-4 py-3.5 transition-colors hover:border-[#c8ff3d]/60"
               >
                 <span className="flex items-center gap-3">
-                  <Globe className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-[#c8ff3d]" />
+                  <FaLinkedin className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-[#c8ff3d]" />
                   <span className="font-mono text-xs text-zinc-200">
-                    linkedin.com/in/jaspreet-s-2227a6226
+                    LinkedIn
                   </span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#c8ff3d]" />
