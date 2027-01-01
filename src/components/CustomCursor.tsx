@@ -1,12 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export type CursorMode = "default" | "project" | "link";
 
+function subscribePointerCapability(callback: () => void) {
+  const hoverMql = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
+  hoverMql.addEventListener("change", callback);
+  motionMql.addEventListener("change", callback);
+  return () => {
+    hoverMql.removeEventListener("change", callback);
+    motionMql.removeEventListener("change", callback);
+  };
+}
+
+function getPointerCapabilitySnapshot() {
+  return (
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function CustomCursor() {
-  const [enabled, setEnabled] = useState(false);
+  const enabled = useSyncExternalStore(
+    subscribePointerCapability,
+    getPointerCapabilitySnapshot,
+    getServerSnapshot
+  );
   const [visible, setVisible] = useState(false);
   const [mode, setMode] = useState<CursorMode>("default");
 
@@ -17,16 +43,7 @@ export function CustomCursor() {
   const springY = useSpring(rawY, { stiffness: 460, damping: 36, mass: 0.45 });
 
   useEffect(() => {
-    const finePointer = window.matchMedia(
-      "(hover: hover) and (pointer: fine)"
-    ).matches;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (!finePointer || prefersReduced) return;
-
-    setEnabled(true);
+    if (!enabled) return;
 
     const handleMove = (e: MouseEvent) => {
       rawX.set(e.clientX);
@@ -42,7 +59,9 @@ export function CustomCursor() {
       if (target.closest("[data-cursor='project']")) {
         setMode("project");
       } else if (
-        target.closest("a, button, [role='button'], input, textarea, [data-cursor='link']")
+        target.closest(
+          "a, button, [role='button'], input, textarea, [data-cursor='link']"
+        )
       ) {
         setMode("link");
       } else {
@@ -62,7 +81,7 @@ export function CustomCursor() {
       document.removeEventListener("mouseleave", handleLeave);
       document.removeEventListener("mouseenter", handleEnter);
     };
-  }, [rawX, rawY]);
+  }, [enabled, rawX, rawY]);
 
   if (!enabled) return null;
 

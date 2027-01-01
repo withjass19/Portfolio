@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
@@ -13,26 +13,36 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact", index: "04" },
 ];
 
+const istFormatter = new Intl.DateTimeFormat("en-IN", {
+  timeZone: DEVELOPER_PROFILE.timezone,
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+});
+
+function subscribeClock(callback: () => void) {
+  const id = window.setInterval(callback, 1000);
+  return () => window.clearInterval(id);
+}
+
+function getClockSnapshot() {
+  return istFormatter.format(new Date());
+}
+
+function getClockServerSnapshot() {
+  return "--:--:--";
+}
+
 export function Header() {
   const { scrollTo } = useSmoothScroll();
-  const [timeIST, setTimeIST] = useState<string>("--:--:--");
+  const timeIST = useSyncExternalStore(
+    subscribeClock,
+    getClockSnapshot,
+    getClockServerSnapshot
+  );
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const formatIST = () =>
-      new Intl.DateTimeFormat("en-IN", {
-        timeZone: DEVELOPER_PROFILE.timezone,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(new Date());
-
-    setTimeIST(formatIST());
-    const interval = window.setInterval(() => setTimeIST(formatIST()), 1000);
-    return () => window.clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);

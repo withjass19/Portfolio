@@ -37,7 +37,7 @@ export const DEVELOPER_PROFILE = {
   shortName: "JS",
   role: "Full Stack Web Developer",
   specialization: "MERN Stack",
-  location: "Behlana, Chandigarh, India",
+  location: "Chandigarh, India",
   timezone: "Asia/Kolkata",
   availability: "Available for Full Stack roles — Chandigarh / Remote",
   availabilityDetail:

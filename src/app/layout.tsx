@@ -66,7 +66,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="bg-[#0a0a0a] text-[#f4f4f5] antialiased">
+      <body className="bg-[#0a0a0a] text-[#f4f4f5] antialiased" suppressHydrationWarning>
         <div aria-hidden="true" className="grain-overlay" />
         <SmoothScroll>
           <CustomCursor />

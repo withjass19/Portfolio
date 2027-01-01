@@ -8,8 +8,8 @@ import {
   AlertCircle,
   ArrowUpRight,
   CheckCircle2,
-  Github,
-  Linkedin,
+  Code2,
+  Globe,
   Loader2,
   Mail,
   Send,
@@ -116,7 +116,7 @@ export function ContactSection() {
                 className="group flex items-center justify-between rounded-lg border border-white/10 bg-[#111111] px-4 py-3.5 transition-colors hover:border-[#c8ff3d]/60"
               >
                 <span className="flex items-center gap-3">
-                  <Github className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-[#c8ff3d]" />
+                  <Code2 className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-[#c8ff3d]" />
                   <span className="font-mono text-xs text-zinc-200">
                     github.com/withjass19
                   </span>
@@ -131,7 +131,7 @@ export function ContactSection() {
                 className="group flex items-center justify-between rounded-lg border border-white/10 bg-[#111111] px-4 py-3.5 transition-colors hover:border-[#c8ff3d]/60"
               >
                 <span className="flex items-center gap-3">
-                  <Linkedin className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-[#c8ff3d]" />
+                  <Globe className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-[#c8ff3d]" />
                   <span className="font-mono text-xs text-zinc-200">
                     linkedin.com/in/jaspreet-s-2227a6226
                   </span>

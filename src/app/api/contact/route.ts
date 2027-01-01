@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     const toEmail = process.env.CONTACT_TO_EMAIL;
     const fromEmail =
       process.env.CONTACT_FROM_EMAIL ||
-      "Portfolio Contact <onboarding@resend.dev>";
+      "onboarding@resend.dev";
 
     if (!apiKey || !toEmail) {
       return NextResponse.json(

@@ -1,12 +1,21 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { ArrowUp } from "lucide-react";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScroll";
 
+const noopSubscribe = () => () => {};
+const getYearSnapshot = () => new Date().getFullYear();
+const getYearServerSnapshot = () => 2027;
+
 export function Footer() {
   const { scrollTo } = useSmoothScroll();
-  const year = new Date().getFullYear();
+  const year = useSyncExternalStore(
+    noopSubscribe,
+    getYearSnapshot,
+    getYearServerSnapshot
+  );
 
   return (
     <footer className="border-t border-white/10 bg-[#080808] px-5 py-12 sm:px-8 lg:px-12">
