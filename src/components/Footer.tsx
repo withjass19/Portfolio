@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Download } from "lucide-react";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScroll";
 import { CopyEmailPill } from "./CopyEmailPill";
@@ -31,7 +31,18 @@ export function Footer() {
                 Jaspreet Singh<span className="text-[#c8ff3d]">.</span>
               </p>
             </div>
-            <CopyEmailPill variant="pill" />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <CopyEmailPill variant="pill" />
+              <a
+                href="/resume.pdf"
+                download="Jaspreet_Singh_Resume.pdf"
+                type="application/pdf"
+                className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-300 backdrop-blur-md transition-colors hover:border-[#c8ff3d]/60 hover:text-[#c8ff3d]"
+              >
+                <Download className="h-3.5 w-3.5 text-[#c8ff3d]" />
+                Resume
+              </a>
+            </div>
           </div>
 
           <button

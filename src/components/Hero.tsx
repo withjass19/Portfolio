@@ -131,7 +131,8 @@ export function Hero() {
             <Magnetic strength={0.2}>
               <a
                 href="/resume.pdf"
-                download
+                download="Jaspreet_Singh_Resume.pdf"
+                type="application/pdf"
                 className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
               >
                 <Download className="h-3.5 w-3.5 text-[#c8ff3d]" />
