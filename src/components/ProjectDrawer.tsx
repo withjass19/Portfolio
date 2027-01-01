@@ -4,13 +4,14 @@ import { useEffect } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowUpRight,
   CheckCircle2,
+  ExternalLink,
   GitBranch,
   Layers,
   Sparkles,
   X,
 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import type { ProjectItem } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScroll";
 
@@ -105,14 +106,14 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 {project.subtitle}
               </p>
 
-              {/* Hero Image */}
-              <div className="relative mt-7 aspect-[16/9] w-full overflow-hidden rounded-lg border border-white/10 bg-[#141414]">
+              {/* Hero Mockup Image (already includes browser frame) */}
+              <div className="relative mt-7 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d10]">
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 720px"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
 
@@ -227,27 +228,29 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
 
               {/* Footer Links */}
               <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-white/10 pt-8">
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#c8ff3d] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0a0a0a] transition-transform hover:scale-[1.02]"
-                >
-                  View Code on GitHub
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 transition-colors hover:border-[#c8ff3d] hover:text-[#c8ff3d]"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#c8ff3d] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0a0a0a] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(200,255,61,0.3)] active:translate-y-0"
                   >
-                    Live Preview
-                    <ArrowUpRight className="h-4 w-4" />
+                    Live Demo
+                    <ExternalLink className="h-4 w-4" />
                   </a>
                 )}
+
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.07] hover:text-white active:translate-y-0"
+                >
+                  <SiGithub className="h-4 w-4" />
+                  GitHub
+                </a>
 
                 <button
                   type="button"

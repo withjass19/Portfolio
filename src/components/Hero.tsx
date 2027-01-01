@@ -4,6 +4,7 @@ import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScroll";
+import { HeroShowcase } from "./HeroShowcase";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -51,98 +52,111 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* Center Monumental Typography */}
-      <div className="relative mx-auto my-auto w-full max-w-[1440px] py-12 lg:py-16">
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
-          className="mb-5 font-mono text-xs uppercase tracking-[0.22em] text-zinc-400 sm:mb-7"
-        >
-          <span className="text-[#c8ff3d]">(00)</span>&nbsp;
-          {DEVELOPER_PROFILE.role} · {DEVELOPER_PROFILE.specialization}
-        </motion.p>
+      {/* Center 2-Column Editorial Hero Grid */}
+      <div className="relative mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-12 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16 xl:gap-14">
+        {/* Left Column: Monumental Headline & CTAs */}
+        <div className="lg:col-span-7">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
+            className="mb-5 font-mono text-xs uppercase tracking-[0.22em] text-zinc-400 sm:mb-6"
+          >
+            <span className="text-[#c8ff3d]">(00)</span>&nbsp;
+            {DEVELOPER_PROFILE.role} · {DEVELOPER_PROFILE.specialization}
+          </motion.p>
 
-        <h1 className="font-display font-semibold leading-[0.92] tracking-[-0.045em] text-[#f4f4f5]">
-          <span className="block overflow-hidden pb-1">
-            <motion.span
-              className="block text-[clamp(3.2rem,10.5vw,9.8rem)]"
-              initial={{ y: "105%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.85, delay: 0.12, ease: EASE }}
-            >
-              Jaspreet
-            </motion.span>
-          </span>
-          <span className="flex flex-wrap items-baseline gap-x-6 overflow-hidden pb-2">
-            <motion.span
-              className="block text-[clamp(3.2rem,10.5vw,9.8rem)] text-zinc-100"
-              initial={{ y: "105%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.85, delay: 0.2, ease: EASE }}
-            >
-              Singh<span className="text-[#c8ff3d]">.</span>
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.36, ease: EASE }}
-              className="mb-2 hidden max-w-[30ch] font-sans text-sm font-normal leading-relaxed tracking-normal text-zinc-400 xl:inline-block"
-            >
-              Engineering full-stack web products with React, Node.js, MongoDB
-              &amp; real-time sockets — shipped iteratively in Agile sprints.
-            </motion.span>
-          </span>
-        </h1>
+          <h1 className="font-display font-semibold leading-[0.92] tracking-[-0.045em] text-[#f4f4f5]">
+            <span className="block overflow-hidden pb-1">
+              <motion.span
+                className="block text-[clamp(3.3rem,8.2vw,7.6rem)]"
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.85, delay: 0.12, ease: EASE }}
+              >
+                Jaspreet
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-2">
+              <motion.span
+                className="block text-[clamp(3.3rem,8.2vw,7.6rem)] text-zinc-100"
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.85, delay: 0.2, ease: EASE }}
+              >
+                Singh<span className="text-[#c8ff3d]">.</span>
+              </motion.span>
+            </span>
+          </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.38, ease: EASE }}
-          className="mt-6 max-w-[46ch] text-base leading-relaxed text-zinc-400 sm:text-lg xl:hidden"
-        >
-          Engineering full-stack web products with React, Node.js, MongoDB &amp;
-          real-time sockets — shipped iteratively in Agile sprints.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.34, ease: EASE }}
+            className="mt-6 max-w-[48ch] text-base leading-relaxed text-zinc-400 sm:text-lg"
+          >
+            Engineering full-stack web products with React, Node.js, MongoDB
+            &amp; real-time sockets — shipped iteratively in Agile sprints.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.42, ease: EASE }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <button
+              type="button"
+              onClick={() => scrollTo("#work")}
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[#c8ff3d] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0a0a0a] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              Selected Work
+              <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("#contact")}
+              className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 transition-colors hover:border-[#c8ff3d]/70 hover:text-[#c8ff3d]"
+            >
+              Start a Conversation
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </button>
+          </motion.div>
+        </div>
+
+        {/* Right Column: Interactive 3D Tilt Glassmorphic Developer Card */}
+        <div className="lg:col-span-5">
+          <HeroShowcase />
+        </div>
       </div>
 
-      {/* Bottom Action Row */}
+      {/* Bottom Meta Row */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.44, ease: EASE }}
-        className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 border-t border-white/10 pt-6 sm:flex-row sm:items-end sm:justify-between"
+        transition={{ duration: 0.7, delay: 0.48, ease: EASE }}
+        className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-end sm:justify-between"
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => scrollTo("#work")}
-            className="group inline-flex items-center gap-2.5 rounded-full bg-[#c8ff3d] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0a0a0a] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
-          >
-            Selected Work
-            <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo("#contact")}
-            className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 transition-colors hover:border-[#c8ff3d]/70 hover:text-[#c8ff3d]"
-          >
-            Start a Conversation
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </button>
-        </div>
-
-        <div className="flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+        <div className="flex flex-wrap items-center gap-8 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
           <div>
             <span className="block text-zinc-600">Education</span>
             <span className="text-zinc-300">MSc IT · BCA · PGGC-11</span>
           </div>
-          <div className="hidden sm:block">
-            <span className="block text-zinc-600">Scroll</span>
-            <span className="text-zinc-300">Explore Index ↓</span>
+          <div>
+            <span className="block text-zinc-600">Experience</span>
+            <span className="text-zinc-300">Intern @ Skillenhance</span>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => scrollTo("#work")}
+          className="hidden text-right font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 transition-colors hover:text-[#c8ff3d] sm:block"
+        >
+          <span className="block text-zinc-600">Scroll</span>
+          <span className="text-zinc-300">Explore Index ↓</span>
+        </button>
       </motion.div>
     </section>
   );

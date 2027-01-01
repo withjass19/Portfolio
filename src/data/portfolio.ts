@@ -12,6 +12,7 @@ export interface ProjectItem {
   subtitle: string;
   category: string;
   year: string;
+  domain: string;
   image: string;
   imageAlt: string;
   problem: string;
@@ -123,9 +124,9 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     subtitle: "Peer-to-Peer Textbook Reselling Platform",
     category: "Full Stack Marketplace",
     year: "2025",
-    image: "/images/reread-showcase.jpg",
-    imageAlt:
-      "Minimalist dark-mode editorial visualization of stacked hardcover textbooks linked by an electric lime Socket.io fiber line",
+    domain: "re-read.vercel.app",
+    image: "/images/reRead.png",
+    imageAlt: "Browser mockup showcase of the live ReRead peer-to-peer textbook reselling platform",
     problem:
       "College students spend heavily on new semester textbooks every six months, while previous batches leave usable books sitting idle without a trusted campus-level exchange.",
     solution:
@@ -165,6 +166,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       { label: "Core Focus", value: "Zero-Friction Trade" },
     ],
     repoUrl: "https://github.com/withjass19",
+    liveUrl: "https://re-read.vercel.app/",
   },
   {
     id: "choice-tailor",
@@ -173,9 +175,9 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     subtitle: "Custom Uniform E-Commerce Web App",
     category: "Client Commerce Platform",
     year: "2025",
-    image: "/images/choice-tailor-showcase.jpg",
-    imageAlt:
-      "Editorial dark-mode photography of precision charcoal tailoring fabric, shears, brass measuring tape, and lime drafting grid lines",
+    domain: "choice-tailor.vercel.app",
+    image: "/images/choice-tailor.png",
+    imageAlt: "Browser mockup showcase of the live Choice Tailor custom uniform e-commerce web app",
     problem:
       "Army and Air Force personnel posted to distant locations struggled to order accurately fitted, regulation uniforms from their trusted local tailor in Chandigarh without visiting in person.",
     solution:
@@ -214,7 +216,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       { label: "Media & DB", value: "Supabase + ImageKit" },
       { label: "Delivery", value: "Owner-Validated" },
     ],
-    repoUrl: "https://github.com/withjass19",
+    repoUrl: "https://github.com/withjass19/choice-tailor",
+    liveUrl: "https://choice-tailor.vercel.app/",
   },
 ];
 

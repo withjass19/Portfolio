@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { FEATURED_PROJECTS, type ProjectItem } from "@/data/portfolio";
 import { ProjectDrawer } from "./ProjectDrawer";
 
@@ -18,72 +19,32 @@ function ProjectCard({
   index: number;
   onSelect: (project: ProjectItem) => void;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "end start"],
-  });
-
-  const imageY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
   const isOffset = index % 2 === 1;
 
   return (
     <motion.article
-      ref={cardRef}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={{ duration: 0.75, delay: index * 0.1, ease: EASE }}
       className={`group flex flex-col ${isOffset ? "lg:mt-20" : ""}`}
     >
-      {/* Interactive Visual Frame */}
+      {/* Clean Single Mockup Frame (image already includes browser window) */}
       <button
         type="button"
         data-cursor="project"
         onClick={() => onSelect(project)}
         aria-label={`Open ${project.title} case study`}
-        className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#121212] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8ff3d]"
+        className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d10] text-left transition-[border-color,box-shadow] duration-500 ease-out group-hover:border-[#c8ff3d]/35 group-hover:shadow-[0_0_0_1px_rgba(200,255,61,0.12),0_18px_48px_rgba(200,255,61,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8ff3d]"
       >
-        <motion.div
-          style={{ y: imageY }}
-          className="absolute -inset-y-[8%] inset-x-0 will-change-transform"
-        >
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            priority={index === 0}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
-        </motion.div>
-
-        {/* Subtle editorial gradient overlay */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/75 via-transparent to-[#0a0a0a]/25 opacity-80 transition-opacity duration-500 group-hover:opacity-60"
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          priority={index === 0}
+          className="object-cover object-top transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.03]"
         />
-
-        {/* Index & Category overlay pills */}
-        <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
-          <div className="flex items-center justify-between">
-            <span className="rounded-full border border-white/15 bg-[#0a0a0a]/65 px-3 py-1 font-mono text-[11px] tracking-[0.14em] text-[#c8ff3d] backdrop-blur-md">
-              {project.index}
-            </span>
-            <span className="rounded-full border border-white/15 bg-[#0a0a0a]/65 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-200 backdrop-blur-md">
-              {project.category}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:translate-y-2">
-              Open Case Study
-            </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#0a0a0a]/70 text-zinc-100 backdrop-blur-md transition-colors duration-300 group-hover:border-[#c8ff3d] group-hover:bg-[#c8ff3d] group-hover:text-[#0a0a0a]">
-              <ArrowUpRight className="h-4 w-4" />
-            </span>
-          </div>
-        </div>
       </button>
 
       {/* Card Meta Copy */}
@@ -120,25 +81,42 @@ function ProjectCard({
           ))}
         </div>
 
-        {/* Action Link */}
-        <div className="mt-2 flex items-center justify-between pt-2">
+        {/* Action Links */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-2 rounded-full bg-[#c8ff3d] px-4.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#0a0a0a] shadow-[0_0_0_0_rgba(200,255,61,0)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(200,255,61,0.28)] active:translate-y-0"
+              >
+                Live Demo
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.07] hover:text-white active:translate-y-0"
+            >
+              <SiGithub className="h-3.5 w-3.5" />
+              GitHub
+            </a>
+          </div>
+
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#c8ff3d] transition-opacity hover:opacity-80"
+            className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:text-[#c8ff3d]"
           >
-            Read Case Study
+            Case Study
             <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
-
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:text-zinc-100"
-          >
-            View Code on GitHub ↗
-          </a>
         </div>
       </div>
     </motion.article>
